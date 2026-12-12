@@ -1,0 +1,15 @@
+[package]
+name = "db-protocol"
+edition = "2021"
+version = "0.1.0"
+license = "Apache-2.0"
+
+[dependencies]
+tokio = { version="1", features=["io-util"], optional=true }
+sha1 = {version="0.11", optional=true}
+
+[features]
+default = []
+mysql = ["dep:tokio", "dep:sha1"]
+postgres = []
+clickhouse = ["dep:tokio"]
